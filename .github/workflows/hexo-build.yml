@@ -31,10 +31,10 @@ jobs:
           node-version: 22
       - run: npm install --prefix blog-source
       - run: npm run build --prefix blog-source
-      - name: Confirm generated home page and briefing
+      - name: Check generated home and archive pages
         run: |
           test -s blog-source/public/index.html
-          grep -Rql "心肌乳酸直接进入线粒体" blog-source/public
+          test -s blog-source/public/archives/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: blog-source/public

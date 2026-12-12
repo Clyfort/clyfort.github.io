@@ -47,7 +47,7 @@ export default function initBriefing() {
   import("https://unpkg.com/@waline/client@v3/dist/waline.js")
     .then(({init}) => {
       if (disposed) return;
-      instance = init({el: mount, serverURL: "https://clybio.vercel.app", path: "/2026/11/01/life-sciences-briefing/", lang: "zh-CN", meta: ["nick"], requiredMeta: ["nick"], dark: ".dark-mode"});
+      instance = init({el: mount, serverURL: "https://clybio.vercel.app", path: location.pathname, lang: "zh-CN", meta: ["nick"], requiredMeta: ["nick"], dark: ".dark-mode"});
       status.hidden = true;
     })
     .catch(() => { if (!disposed) status.textContent = "评论组件加载失败，请刷新页面重试。"; });
