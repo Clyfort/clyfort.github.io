@@ -12,6 +12,7 @@ sitemap: false
   <meta name="theme-color" content="#f5f8fd">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src https://clybox.clyfort.workers.dev; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 40'%3E%3Cpath fill='%232765ff' d='M11 34a11 11 0 0 1-2-21C14 0 32 1 35 14a10 10 0 0 1-2 20Z'/%3E%3Cpath d='m9 22 13 6 13-6M15 18l7 3 7-3' stroke='white' fill='none' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://clybox.clyfort.workers.dev">
   <link rel="canonical" href="https://clyfort.github.io/clybox/">
   <title>ClyBox pre2 · 个人文件空间</title>
   <style>
@@ -30,7 +31,7 @@ sitemap: false
   <iframe id="clybox" title="ClyBox pre2 个人文件空间" referrerpolicy="no-referrer"></iframe>
   <main id="status">
     <svg viewBox="0 0 44 40" aria-hidden="true"><path fill="#2865f7" d="M11 34a11 11 0 0 1-2-21C14 0 32 1 35 14a10 10 0 0 1-2 20Z"/><path d="m9 22 13 6 13-6M15 18l7 3 7-3" stroke="white" fill="none" stroke-width="3" stroke-linecap="round"/></svg>
-    <p id="message">ClyBox pre2 · 个人文件空间</p>
+    <p role="status" id="message">ClyBox pre2 · 个人文件空间</p>
     <a id="direct" href="https://clybox.clyfort.workers.dev/" rel="noreferrer">直接打开 ClyBox</a>
     <a id="backup" hidden style="background:transparent;color:inherit;font-size:14px;margin-top:8px" href="https://clybox-files.clyfortcryn.chatgpt.site/" rel="noreferrer">访问旧站备份（文件不再同步）</a>
   </main>
@@ -46,7 +47,7 @@ sitemap: false
       message.textContent = '暂时无法连接，可尝试直连或查看旧站备份';
       direct.hidden = false;
       document.getElementById('backup').hidden = false;
-    }, 8000);
+    }, 4000);
     window.addEventListener('message', event => {
       if (event.origin !== originURL.origin || event.source !== frame.contentWindow) return;
       if (event.data === 'yunhe:ready') {
