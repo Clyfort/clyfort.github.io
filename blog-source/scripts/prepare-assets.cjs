@@ -16,4 +16,11 @@ const themeTarget = path.join(siteRoot, "themes", "redefine");
 if (!fs.existsSync(themeSource)) {
   throw new Error("hexo-theme-redefine is missing; install dependencies before building.");
 }
-fs.cpSync(themeSource, themeTarget, { recursive: true, force: true });
+// The theme's optional online version check may keep Node alive after Hexo
+// finishes generating the site. GitHub Pages builds only need the local theme.
+const welcome = path.join(themeSource, "scripts", "events", "welcome.js");
+fs.cpSync(themeSource, themeTarget, {
+  recursive: true,
+  force: true,
+  filter: (file) => process.env.GITHUB_ACTIONS !== "true" || file !== welcome,
+});
